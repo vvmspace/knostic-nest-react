@@ -1,57 +1,31 @@
 # Tiny Inventory
 
-> A production-ready inventory management system built with NestJS, React, and Typescript.
-
-## Quick Start
-
-1.  **Run with Docker**:
-    ```bash
-    docker compose up --build
-    ```
-    The application will be available at: [http://localhost](http://localhost)
-
-2.  **API Documentation**:
-    Swagger UI is available at: [http://localhost:3000/api/docs](http://localhost:3000/api/docs)
-    (Note: Port 3000 is exposed for direct access if needed, but the main app proxies requests).
-
-## Features
-
--   **Stores Management**: Create and view stores.
--   **Products Management**: Full CRUD, with filtering (Category, Store, Price) and pagination.
--   **Inventory Value**: Real-time aggregation of total inventory value per store.
--   **UI**: Dark mode and Light mode.
-
-## Tech Stack
-
--   **Backend**: NestJS, TypeORM, PostgreSQL.
--   **Frontend**: React, Vite, Tailwind CSS.
--   **Infrastructure**: Docker Compose, Nginx (Frontend serving + Proxy).
--   **Testing**: Puppeteer (E2E), Jest.
+## Run Instructions
+Run the entire application (Backend + Database + Frontend) with a single command:
+```bash
+docker compose up --build
+```
+Access the application at [http://localhost](http://localhost).
+To run tests: `cd e2e && npm install && npm test`.
 
 ## API Sketch
-
--   `GET /stores`: List all stores.
--   `GET /stores/:id`: Detail view.
--   `GET /stores/:id/inventory-value`: Returns `{ storeId, totalInventoryValue }`.
--   `POST /products`: Create product.
--   `GET /products`: List products (query params: `page`, `limit`, `category`, `storeId`, `minPrice`, `maxPrice`).
+- `GET /api/v1/stores` - List all stores.
+- `GET /api/v1/stores/:id` - Get store details (includes inventory value).
+- `POST /api/v1/stores` - Create a new store.
+- `GET /api/v1/products` - List products (supports filtering by `storeId`, `category`, `price`).
+- `POST /api/v1/products` - Create product (assign to multiple stores via `storeIds`).
+- `PATCH /api/v1/products/:id` - Update product details.
 
 ## Decisions & Trade-offs
-
--   **Monorepo Structure**: Kept frontend and backend separate but in one repo for simplicity.
--   **Database**: PostgreSQL chosen for reliability and TypeORM support.
--   **Validation**: Used `class-validator` in NestJS for robust DTO validation.
--   **Frontend State**: Local state (useState/useEffect) used instead of Redux/Zustand as the app scope is small, reducing boilerplate.
--   **Docker**: Multi-stage builds used for Frontend to keep image size small (Nginx alpine).
--   **Migrations**: Explicit migration generation workflow chosen over `synchronize: true` for production safety.
+- **Synchronize: True**: Enabled TypeORM synchronization for a seamless "fresh start" experience without manual migrations, prioritizing ease of review over production safety.
+- **Many-to-Many**: Implemented a proper M:N relationship to allow products to be sold in multiple stores, managed via a junction table.
+- **Tailwind CSS**: Used for rapid, maintainable styling to achieve a premium aesthetic without writing custom CSS files.
+- **Inventory Calculation**: Calculated on-demand when fetching a store. Trade-off: Simpler data model vs potential performance cost at scale.
 
 ## Testing Approach
+- **E2E Testing (Puppeteer)**: Focused on End-to-End testing to verify the critical user journeys (Creating a Store -> Creating a Product -> Verifying UI). This ensures the integrated system works as expected rather than just isolated components.
 
--   **E2E Testing**: `puppeteer` scripts located in `e2e/`. They simulate real user flows (Creating a store, Adding a product) to ensure critical paths work.
--   **Unit Testing**: NestJS defaults (Jest) available but focus was on E2E for this assignment.
-
-## Future Improvements
-
--   Add Authentication (JWT).
--   Implement specific "Inventory" entity to allow reusable "Catalog Product" M:N linking correctly (currently 1:N Store->Product logic for simplicity).
--   Add CI/CD pipeline (GitHub Actions).
+## If I had more time
+- Add **Unit Tests** for backend services to cover edge cases.
+- Implement **Authentication & Authorization** (Login/Protected Routes).
+- Set up **CI/CD pipeline** and production-grade migration workflow.
