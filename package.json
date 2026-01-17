@@ -1,0 +1,13 @@
+{
+    "name": "tiny-inventory-root",
+    "version": "1.0.0",
+    "scripts": {
+        "dev:backend": "cd backend && npm run start:dev",
+        "dev:frontend": "cd frontend && npm run dev",
+        "test:e2e": "cd e2e && npm test",
+        "reset:db": "cd backend && npm run typeorm -- -d src/data-source.ts schema:drop && npm run migration:run && npm run seed",
+        "reset:docker": "docker compose down -v && docker compose up --build",
+        "up": "docker compose up --build",
+        "down": "docker compose down"
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "name": "e2e",
+    "version": "1.0.0",
+    "description": "E2E tests for Tiny Inventory",
+    "main": "index.js",
+    "scripts": {
+        "test": "jest"
+    },
+    "dependencies": {
+        "puppeteer": "^24.35.0",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3"
+    },
+    "devDependencies": {
+        "@types/jest": "^29.5.14",
+        "@types/node": "^20.19.30",
+        "jest": "^29.7.0",
+        "ts-jest": "^29.4.6"
+    }
+}
